@@ -35,6 +35,10 @@ final class HudEditorScreen extends Screen {
         this.selection = selection;
     }
 
+    boolean isSelected(HudLayerSettings.Layer layer) {
+        return selection == layer;
+    }
+
     private HudEditorChromePolicy.Rect inspector() {
         var settings = RebuildClient.settings();
         return HudEditorChromePolicy.resolve(HudEditorChromePolicy.Panel.TITLE,

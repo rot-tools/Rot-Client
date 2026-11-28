@@ -124,6 +124,18 @@ tasks.register('verifyEditions') {
                 assert testJar.getEntry('fi/rotclient/rebuild/illegal/AutoLoadout.class') != null
                 assert testJar.getEntry('fi/rotclient/rebuild/illegal/AutoClicker.class') != null
                 assert testJar.getEntry('fi/rotclient/rebuild/illegal/AutoHealing.class') != null
+                assert testJar.getEntry('fi/rotclient/rebuild/illegal/InventoryScreenHud.class') != null
+                assert testJar.getEntry('fi/rotclient/rebuild/illegal/AutoExperiments.class') != null
+                assert testJar.getEntry('fi/rotclient/rebuild/illegal/AutoFishing.class') != null
+                assert testJar.getEntry('fi/rotclient/rebuild/illegal/AutoConversation.class') != null
+                assert testJar.getEntry('fi/rotclient/rebuild/illegal/AutoHarp.class') != null
+                assert testJar.getEntry('fi/rotclient/rebuild/illegal/Trajectories.class') != null
+                assert testJar.getEntry('fi/rotclient/rebuild/illegal/CameraTweaksSettings.class') != null
+                assert testJar.getEntry('fi/rotclient/rebuild/illegal/mixin/CameraTweaksCameraMixin.class') != null
+                assert testJar.getEntry('fi/rotclient/rebuild/illegal/mixin/CameraTweaksTypeMixin.class') != null
+                assert testJar.getEntry('assets/rotclient_rebuild/data/ionic-fishing-messages.txt') != null
+                assert publicJar.getEntry('assets/rotclient_rebuild/data/ionic-fishing-messages.txt') == null
+                assert testJar.getEntry('fi/rotclient/rebuild/illegal/mixin/ExperimentScreenMixin.class') != null
                 assert testJar.getEntry('fi/rotclient/rebuild/illegal/mixin/AutoHealingActionBarMixin.class') != null
                 assert testJar.getEntry('fi/rotclient/rebuild/illegal/mixin/AutoHealingInputMixin.class') != null
                 assert testJar.getEntry('fi/rotclient/rebuild/illegal/RewardClaimScreen.class') != null

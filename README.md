@@ -2,16 +2,16 @@
 
 # Rot Client for Minecraft 26.2
 
-Made by **Rot Tools**. Current development starts with **Rot Client Illegal dev.21**, rebuilding features individually on the existing dashboard and HUD foundation.
+Made by **Rot Tools**. Current development starts with **Rot Client Illegal dev.28**, rebuilding features individually on the existing dashboard and HUD foundation.
 
-**[Download Illegal dev.21](https://github.com/rot-tools/Rot-Client/releases/download/playtest-26.2-rebuild-dev.21/RotClientIllegal-0.1.0-dev.21%2Bmc26.2.jar)** · [All four editions](https://github.com/rot-tools/Rot-Client/releases/tag/playtest-26.2-rebuild-dev.21) · [Checksums](https://github.com/rot-tools/Rot-Client/releases/download/playtest-26.2-rebuild-dev.21/SHA256SUMS.txt)
+**[Download Illegal dev.28](https://github.com/rot-tools/Rot-Client/releases/download/playtest-26.2-rebuild-dev.28/RotClientIllegal-0.1.0-dev.28%2Bmc26.2.jar)** · [All four editions](https://github.com/rot-tools/Rot-Client/releases/tag/playtest-26.2-rebuild-dev.28) · [Checksums](https://github.com/rot-tools/Rot-Client/releases/download/playtest-26.2-rebuild-dev.28/SHA256SUMS.txt)
 
 | Edition | Download | Role |
 | --- | --- | --- |
-| **Rot Client Illegal dev.21** | [Download JAR](https://github.com/rot-tools/Rot-Client/releases/download/playtest-26.2-rebuild-dev.21/RotClientIllegal-0.1.0-dev.21%2Bmc26.2.jar) | Primary Minecraft 26.2 development and test edition, maintained by the project owner. |
-| **Rot Client Legal dev.21** | [Download JAR](https://github.com/rot-tools/Rot-Client/releases/download/playtest-26.2-rebuild-dev.21/RotClientLegal-0.1.0-dev.21%2Bmc26.2.jar) | Shared dashboard and HUD foundation, developed by the collaborator. |
-| Rot Client+ 2.0.11 | [Reference JAR](https://github.com/rot-tools/Rot-Client/releases/download/playtest-26.2-rebuild-dev.21/RotClientPlus-2.0.11%2Bmc26.2.jar) | Previous full client, preserved as a feature and source reference. |
-| Rot Client Lite 2.0.11 | [Reference JAR](https://github.com/rot-tools/Rot-Client/releases/download/playtest-26.2-rebuild-dev.21/RotClient-2.0.11%2Bmc26.2.jar) | Previous HUD/QoL edition, preserved as a reference. |
+| **Rot Client Illegal dev.28** | [Download JAR](https://github.com/rot-tools/Rot-Client/releases/download/playtest-26.2-rebuild-dev.28/RotClientIllegal-0.1.0-dev.28%2Bmc26.2.jar) | Primary Minecraft 26.2 development and test edition, maintained by the project owner. |
+| **Rot Client Legal dev.28** | [Download JAR](https://github.com/rot-tools/Rot-Client/releases/download/playtest-26.2-rebuild-dev.28/RotClientLegal-0.1.0-dev.28%2Bmc26.2.jar) | Shared dashboard and HUD foundation, developed by the collaborator. |
+| Rot Client+ 2.0.11 | [Reference JAR](https://github.com/rot-tools/Rot-Client/releases/download/playtest-26.2-rebuild-dev.28/RotClientPlus-2.0.11%2Bmc26.2.jar) | Previous full client, preserved as a feature and source reference. |
+| Rot Client Lite 2.0.11 | [Reference JAR](https://github.com/rot-tools/Rot-Client/releases/download/playtest-26.2-rebuild-dev.28/RotClient-2.0.11%2Bmc26.2.jar) | Previous HUD/QoL edition, preserved as a reference. |
 
 ## Screenshots
 
@@ -36,10 +36,17 @@ Actual Illegal dev.21 screens captured in a local Minecraft world.
 | Daily Reward Claim | Open the daily reward picker from the reward link/book. Show reward icons, titles, rarity, Streak and Best. Select and claim a reward when supported by the reward page. Browser fallback remains available. |
 | Legacy SkyBlock Textures | Restore mapped classic item models and manage compatible resource packs. Includes the three Rot dark packs and MSC Black Glass with independent color choices for blocks and panes. The public JAR reads `MSC-Black-Glass-26.2.zip` from the instance's `resourcepacks` folder. |
 | Auto Healing | Detect the configured healing item in any of the nine hotbar slots. Use fresh SkyBlock HP/max-HP to check a 1–100% threshold. Separate 1–10 tick sliders control selection, use and return, with a 1–20 second minimum interval and observed item cooldown. Manual hotbar changes cancel the sequence. Missing items keep it idle and reinsertion resumes detection. |
+| Inventory Screen | Displays 27 inventory slots and nine hotbar slots with live icons and counts. Move or resize it from the shared HUD editor. |
+| Auto Experimentation Table | Replays Chronomatron and Ultrasequencer sequences. Superpairs remembers previously revealed cards and shows their icons and hover details when covered again. |
+| Auto Fishing | Configurable pull and recast, optional ability use for recognized catches, and optional Frozen Blaze side steps. |
+| Auto Conversation | Continues NPC dialogue from server chat, with green-option, multiple-choice and delay settings. |
+| Auto Harp | Plays Melody's Harp by following the changing board and pressing notes when they reach the play row. |
+| Trajectories | Previews bow and pearl paths, impacts and hit entities. Supports Terminator spread, color, line width, range and depth controls. |
+| Camera Tweaks | Skip the front camera in the F5 cycle, change third-person distance from 3–15 blocks, and optionally ignore camera collision. |
 
 ### Visuals and HUD Elements Editor
 
-Search module names, settings and supported HUD elements from the dashboard. Categories remain available for future modules. The rebuild currently contains the nine modules listed above.
+Search module names, settings and supported HUD elements from the dashboard. Categories remain available for future modules. The rebuild currently contains the sixteen modules listed above.
 
 The shared HUD editor supports hiding, moving and scaling 14 vanilla layers. Select a visible element, drag to move, scroll to resize and use Default to restore its vanilla position and scale. Undo, redo and resets are available. Hide Status Effects applies to the gameplay HUD and the vanilla inventory.
 
@@ -57,9 +64,9 @@ New module settings default to off. Your saved choices persist. Preserve the old
 
 ## Current validation
 
-The Java 25 build passes **38 tests** and `verifyEditions`. Illegal and Legal are built from the same shared UI foundation, with Illegal implementation classes excluded from Legal.
+The Java 25 build passes **54 tests** and `verifyEditions`. Illegal and Legal are built from the same shared UI foundation, with Illegal implementation classes excluded from Legal.
 
-The owner has reported working Auto Loadout, Daily Reward Claim, Auto Clicker, per-color Black Glass and dev.20 Auto Healing timing. Dev.21 adds the missing-item guard, immediate pre-use cancellation on item removal, the `/rotclient` alias and removal of the unconditional Right Shift shortcut. Those latest changes require the next dedicated playtest. Screenshots demonstrate UI appearance and navigation.
+The owner reported working Inventory Screen, Auto Experimentation Table, Auto Fishing, Auto Conversation, Auto Harp, Trajectories and Camera Tweaks in successive Minecraft 26.2 playtests. Earlier confirmations include Auto Loadout, Daily Reward Claim, Auto Clicker, per-color Black Glass and Auto Healing timing. The shared Legal build awaits independent gameplay validation.
 
 ## Development and responsibilities
 
@@ -75,6 +82,6 @@ Open **`rebuild-26.2/` in VS Code**. Run `gradlew.bat build` from that directory
 
 ## Credits
 
-Rot Tools maintains the project. The UI font retains its OFL notice, AutoCommands retains its MIT notice, and resource packs retain their attribution. [License](LICENSE) · [Third-party notices](THIRD_PARTY.md) · [NOTICE](NOTICE)
+Rot Tools maintains the project. The UI font retains its OFL notice, AutoCommands retains its MIT notice, and resource packs retain their attribution. The Illegal edition carries an attribution notice for Starred's Ionic 0.0.3. [License](LICENSE) · [Third-party notices](THIRD_PARTY.md) · [NOTICE](NOTICE)
 
 [Report an issue](https://github.com/rot-tools/Rot-Client/issues) · [Community Discord](https://discord.gg/8UpMfvZugq) · [Brand palette and icon notes](docs/BRANDING.md)

@@ -26,12 +26,27 @@ final class IllegalSettings {
     boolean clickGui;
     boolean rewardClaim;
     boolean legacyTextures;
+    boolean autoExperiments;
+    boolean experimentSuperpairs = true;
+    boolean experimentAutoClose = true;
+    boolean experimentMaxXp;
+    int experimentDelayMs = 200;
+    int experimentDelayVarietyMs = 50;
+    int experimentSerums;
     volatile BlackGlassSettings blackGlass = BlackGlassSettings.OFF;
     int autoSprintKey = GLFW.GLFW_KEY_UNKNOWN;
     int clickGuiKey = GLFW.GLFW_KEY_UNKNOWN;
     AutoLoadoutSettings autoLoadout = new AutoLoadoutSettings();
     AutoClickerSettings autoClicker = new AutoClickerSettings();
     AutoHealingSettings autoHealing = new AutoHealingSettings();
+    AutoFishingSettings autoFishing = new AutoFishingSettings();
+    boolean autoConversation;
+    boolean autoHarp;
+    TrajectorySettings trajectories = new TrajectorySettings();
+    CameraTweaksSettings cameraTweaks = new CameraTweaksSettings();
+    boolean conversationMulti = true;
+    boolean conversationGreen = true;
+    int conversationDelay = 4;
 
     static IllegalSettings load() {
         if (Files.isRegularFile(FILE)) {
@@ -44,7 +59,17 @@ final class IllegalSettings {
                     restored.autoClicker.normalize();
                     if (restored.autoHealing == null) restored.autoHealing = new AutoHealingSettings();
                     restored.autoHealing.normalize();
+                    if (restored.autoFishing == null) restored.autoFishing = new AutoFishingSettings();
+                    restored.autoFishing.normalize();
+                    restored.conversationDelay = Math.clamp(restored.conversationDelay, 0, 40);
+                    if (restored.trajectories == null) restored.trajectories = new TrajectorySettings();
+                    restored.trajectories.normalize();
+                    if (restored.cameraTweaks == null) restored.cameraTweaks = new CameraTweaksSettings();
+                    restored.cameraTweaks.normalize();
                     if (restored.blackGlass == null) restored.blackGlass = BlackGlassSettings.OFF;
+                    restored.experimentDelayMs = AutoExperimentsPolicy.clampClickDelay(restored.experimentDelayMs);
+                    restored.experimentDelayVarietyMs = AutoExperimentsPolicy.clampDelayVariety(restored.experimentDelayVarietyMs);
+                    restored.experimentSerums = AutoExperimentsPolicy.clampSerumCount(restored.experimentSerums);
                     return restored;
                 }
             } catch (IOException | RuntimeException error) {

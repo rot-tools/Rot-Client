@@ -1,11 +1,11 @@
 # Minecraft 26.2 roadmap
 
-Updated 2026-11-26.
+Updated 2026-11-28.
 
 | Priority | Work | Validation needed |
 | --- | --- | --- |
-| Now | Illegal dev.21 missing-item guard, /rot and /rotclient, optional Click GUI shortcut | Owner playtest of absence, reinsertion, item removal and both commands |
-| Now | Legal dev.21 dashboard and HUD foundation | Collaborator clean-config launch, search, layouts, status-effect hiding and persistence |
+| Now | Illegal dev.28 published after owner playtest | Owner selects the next module when ready |
+| Now | Legal dev.28 dashboard and HUD foundation | Collaborator clean-config launch, search, layouts, status-effect hiding and persistence |
 | Next | Fix feedback from those playtests | Repeat each reported reproduction |
 | Next | Owner selects the next Illegal feature | Implement a small slice, build, test and playtest |
 | After feature validation | Review suitable functionality for Legal | Collaborator implements/reviews the Legal version and tests it independently |
@@ -13,8 +13,8 @@ Updated 2026-11-26.
 
 ## Edition history
 
-- Illegal dev.21 is the active full development edition, with nine modules.
-- Legal dev.21 is the shared dashboard/HUD starting point for the collaborator.
+- Illegal dev.28 is the active full development edition, with sixteen modules.
+- Legal dev.28 is the shared dashboard/HUD starting point for the collaborator.
 - Rot Client+ 2.0.11 is the previous full client and implementation reference.
 - Rot Client Lite 2.0.11 is the previous HUD/QoL client and implementation reference.
 - Other Minecraft versions and the old tracker/dungeon batches remain historical until explicitly reopened.

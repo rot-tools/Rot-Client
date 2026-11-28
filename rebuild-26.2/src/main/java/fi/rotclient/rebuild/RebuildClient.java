@@ -3,6 +3,7 @@ package fi.rotclient.rebuild;
 import java.util.List;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -43,6 +44,17 @@ public final class RebuildClient implements ClientModInitializer {
 
     public static void openDashboard(Screen parent) {
         Minecraft.getInstance().gui.setScreen(new DashboardScreen(parent));
+    }
+
+    public interface HudOverlay {
+        boolean enabled();
+        void setEnabled(boolean enabled);
+        void editLayout(Screen parent);
+    }
+
+    /** Registers an edition's opt-in overlay and connects it to the shared layout editor. */
+    public static HudOverlay registerHudOverlay(String id, String title, int width, int height, HudElement renderer) {
+        return HudLayerSettings.registerOverlay(id, title, width, height, renderer);
     }
 
     static InterfaceSettings settings() {

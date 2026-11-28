@@ -105,6 +105,15 @@ SkyHanni (LGPL-2.1), Skyblocker (LGPL-3.0), Devonian (GPL-3.0), and SkyCofl
 (AGPL-3.0) were reviewed for observable behavior and current data contracts;
 their implementation was not copied. See [shared audit](docs/UPSTREAM_SHARED_AUDIT.md).
 
+## Ionic 0.0.3
+
+The Illegal rebuild uses behavior and catch-message data adapted from the
+supplied Ionic 0.0.3 JAR. Its Fabric metadata names Starred as author and
+identifies the project as BSD 3-Clause. Rot's Java code integrates those
+behaviors through its own settings and Minecraft 26.2 hooks. The
+[Ionic notice](rebuild-26.2/src/illegal/resources/META-INF/licenses/ionic-BSD-3-Clause.txt)
+ships in the Illegal JAR.
+
 ## Minecraft and Fabric distribution
 
 Minecraft is Mojang / Microsoft. Fabric Loader and Fabric API are separate

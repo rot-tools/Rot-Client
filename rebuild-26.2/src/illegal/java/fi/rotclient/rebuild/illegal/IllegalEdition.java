@@ -13,8 +13,11 @@ import java.util.List;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.BookViewScreen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.inventory.Slot;
 import org.lwjgl.glfw.GLFW;
 
 public final class IllegalEdition implements ClientEdition {
@@ -28,6 +31,11 @@ public final class IllegalEdition implements ClientEdition {
     private static AutoClicker autoClicker;
     private static AutoHealing autoHealing;
     private static RewardClaim rewardClaim;
+    private static AutoExperiments autoExperiments;
+    private static AutoFishing autoFishing;
+    private AutoConversation autoConversation;
+    private final AutoHarp autoHarp = new AutoHarp();
+    private RebuildClient.HudOverlay inventoryScreen;
     private boolean sprintWasDown;
     private boolean dashboardWasDown;
 
@@ -42,13 +50,80 @@ public final class IllegalEdition implements ClientEdition {
         rewardClaim = new RewardClaim(settings);
         rewardClaim.register();
         SkyBlockResourcePacks.register();
+        inventoryScreen = InventoryScreenHud.register();
+        autoExperiments = new AutoExperiments(settings);
+        autoFishing = new AutoFishing(settings.autoFishing);
+        autoFishing.register();
+        autoConversation = new AutoConversation(settings);
+        autoConversation.register();
         ClientTickEvents.START_CLIENT_TICK.register(autoClicker::tick);
+        ClientTickEvents.START_CLIENT_TICK.register(client -> autoHarp.tick(client, settings.autoHarp));
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
     }
 
     @Override
     public List<ModuleCard> modules() {
         return List.of(
+                new ModuleCard("camera_tweaks", "Camera Tweaks",
+                        "Customize third-person perspective, collision and distance.", Category.RENDER,
+                        List.of(new Toggle("Camera Tweaks", () -> settings.cameraTweaks.enabled, value -> {
+                            settings.cameraTweaks.enabled = value;
+                            settings.save();
+                        }), new Action("Camera settings", parent -> Minecraft.getInstance().gui.setScreen(
+                                new CameraTweaksScreen(parent, settings))))),
+                new ModuleCard("trajectories", "Trajectories",
+                        "Preview bow and pearl paths and predicted impacts.", Category.RENDER,
+                        List.of(new Toggle("Trajectories", () -> settings.trajectories.enabled, value -> {
+                            settings.trajectories.enabled = value;
+                            settings.save();
+                        }), new Action("Trajectory settings", parent -> Minecraft.getInstance().gui.setScreen(
+                                new TrajectorySettingsScreen(parent, settings))))),
+                new ModuleCard("auto_harp", "Auto Harp",
+                        "Play Melody's Harp by pressing the notes as they reach the play row.", Category.UTILITIES,
+                        List.of(new Toggle("Auto Harp", () -> settings.autoHarp, value -> {
+                            settings.autoHarp = value;
+                            autoHarp.clear();
+                            settings.save();
+                        }))),
+                new ModuleCard("auto_conversation", "Auto Conversation",
+                        "Continue NPC dialogue using the options offered in chat.", Category.UTILITIES,
+                        List.of(new Toggle("Auto Conversation", () -> settings.autoConversation, value -> {
+                            settings.autoConversation = value;
+                            autoConversation.clear();
+                            settings.save();
+                        }), new Toggle("Multi-option dialogues", () -> settings.conversationMulti, value -> {
+                            settings.conversationMulti = value;
+                            autoConversation.clear();
+                            settings.save();
+                        }), new Toggle("Check green color", () -> settings.conversationGreen, value -> {
+                            settings.conversationGreen = value;
+                            autoConversation.clear();
+                            settings.save();
+                        }), new Action("Conversation settings", parent -> Minecraft.getInstance().gui.setScreen(
+                                new ConversationSettingsScreen(parent, settings))))),
+                new ModuleCard("auto_fishing", "Auto Fishing",
+                        "Reel in fishing bites, recast and optionally use a catch ability.", Category.FISHING,
+                        List.of(new Toggle("Auto Fishing", () -> settings.autoFishing.enabled, enabled -> {
+                            settings.autoFishing.enabled = enabled;
+                            settings.save();
+                        }), new Action("Fishing settings", parent -> Minecraft.getInstance().gui.setScreen(
+                                new AutoFishingScreen(parent, settings))))),
+                new ModuleCard("auto_experiments", "Auto Experimentation Table",
+                        "Replay Chronomatron and Ultrasequencer and preview remembered Superpairs cards.", Category.UTILITIES,
+                        List.of(new Toggle("Auto Experimentation Table", () -> settings.autoExperiments, enabled -> {
+                            settings.autoExperiments = enabled;
+                            autoExperiments.clear();
+                            settings.save();
+                        }), new Toggle("Remember Superpairs cards", () -> settings.experimentSuperpairs, enabled -> {
+                            settings.experimentSuperpairs = enabled;
+                            autoExperiments.clear();
+                            settings.save();
+                        }), new Action("Experiment settings", parent -> Minecraft.getInstance().gui.setScreen(
+                                new ExperimentSettingsScreen(parent, settings))))),
+                new ModuleCard("inventory_screen", "Inventory Screen",
+                        "Show your carried items and hotbar in a movable HUD.", Category.HUD_DISPLAY,
+                        List.of(new Toggle("Inventory Screen", inventoryScreen::enabled, inventoryScreen::setEnabled),
+                                new Action("Edit HUD layout", inventoryScreen::editLayout))),
                 new ModuleCard("click_gui", "Click GUI",
                         "Open or close the dashboard with an additional keyboard shortcut.", Category.INTERFACE,
                         List.of(new Toggle("Use custom shortcut", () -> settings.clickGui, value -> {
@@ -125,6 +200,50 @@ public final class IllegalEdition implements ClientEdition {
 
     public static int autoClickerActions(Minecraft client) {
         return autoClicker == null ? 0 : autoClicker.takeActions(client);
+    }
+
+    public static void observeExperimentPacket(int containerId, int slot) {
+        if (settings.autoExperiments && autoExperiments != null) autoExperiments.onPacket(containerId, slot);
+    }
+
+    public static void observeFishingMarker(int entityId) {
+        if (settings.autoFishing.enabled && autoFishing != null) autoFishing.observeMarker(entityId);
+    }
+
+    public static int fishingMovement() {
+        return settings.autoFishing.enabled && autoFishing != null ? autoFishing.movement() : 0;
+    }
+
+    public static void drawTrajectories() {
+        Trajectories.render(settings.trajectories);
+    }
+
+    public static boolean skipFrontCamera() {
+        var camera = settings.cameraTweaks;
+        return camera.enabled && camera.noFront;
+    }
+
+    public static boolean cameraClipEnabled() {
+        var camera = settings.cameraTweaks;
+        return camera.enabled && camera.clip;
+    }
+
+    public static float customCameraDistance() {
+        var camera = settings.cameraTweaks;
+        return camera.enabled && camera.customDistance ? camera.distance : 0;
+    }
+
+    public static boolean blockExperimentClick(AbstractContainerScreen<?> screen, int slot) {
+        return autoExperiments != null && autoExperiments.blocksManualClick(screen, slot);
+    }
+
+    public static boolean drawExperimentCard(AbstractContainerScreen<?> screen, GuiGraphicsExtractor graphics, Slot slot) {
+        return autoExperiments != null && autoExperiments.drawRememberedCard(screen, graphics, slot);
+    }
+
+    public static boolean drawExperimentTooltip(AbstractContainerScreen<?> screen, GuiGraphicsExtractor graphics,
+                                               Slot slot, int mouseX, int mouseY) {
+        return autoExperiments != null && autoExperiments.drawRememberedTooltip(screen, graphics, slot, mouseX, mouseY);
     }
 
     public static void autoClickerMouseReleased(Minecraft client, int button) {
@@ -209,6 +328,9 @@ public final class IllegalEdition implements ClientEdition {
 
     private void tick(Minecraft client) {
         autoLoadout.tick(client);
+        if (settings.autoExperiments) autoExperiments.tick(client);
+        autoFishing.tick(client);
+        autoConversation.tick(client);
         long handle = client.getWindow().handle();
         boolean sprintDown = keyDown(handle, settings.autoSprintKey);
         boolean dashboardDown = settings.clickGui && keyDown(handle, settings.clickGuiKey);

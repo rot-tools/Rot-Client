@@ -48,6 +48,53 @@ final class HudLayerSettings {
         }
     }
 
+    static RebuildClient.HudOverlay registerOverlay(String id, String title, int width, int height, HudElement renderer) {
+        Layer layer = new Layer(id, title, Anchor.TOP_LEFT, 8, 28);
+        HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR,
+                Identifier.fromNamespaceAndPath("rotclient_rebuild", id), (graphics, delta) -> {
+                    Minecraft client = Minecraft.getInstance();
+                    if (client.player == null || client.level == null) return;
+                    var screen = client.gui.screen();
+                    boolean editing = screen instanceof HudEditorScreen;
+                    if (screen != null && !editing) return;
+                    if (hidden(layer) && !(screen instanceof HudEditorScreen editor && editor.isSelected(layer))) return;
+
+                    HudPlacement placement = placement(layer);
+                    double scale = Math.min(placement.scale(), Math.min(
+                            (double) graphics.guiWidth() / width, (double) graphics.guiHeight() / height));
+                    if (scale <= 0) return;
+                    int w = (int) Math.ceil(width * scale), h = (int) Math.ceil(height * scale);
+                    int x = Math.clamp((int) Math.round(layer.anchorX(graphics.guiWidth()) + placement.x()),
+                            0, Math.max(0, graphics.guiWidth() - w));
+                    int y = Math.clamp((int) Math.round(layer.anchorY(graphics.guiHeight()) + placement.y()),
+                            0, Math.max(0, graphics.guiHeight() - h));
+                    graphics.pose().pushMatrix();
+                    try {
+                        graphics.pose().translate(x, y).scale((float) scale);
+                        renderer.extractRenderState(graphics, delta);
+                    } finally {
+                        graphics.pose().popMatrix();
+                    }
+                    if (editing) bounds.put(layer, new ScreenRectangle(x, y, w, h));
+                });
+        return new RebuildClient.HudOverlay() {
+            @Override
+            public boolean enabled() {
+                return !hidden(layer);
+            }
+
+            @Override
+            public void setEnabled(boolean enabled) {
+                if (enabled != enabled()) toggleHidden(layer);
+            }
+
+            @Override
+            public void editLayout(net.minecraft.client.gui.screens.Screen parent) {
+                Minecraft.getInstance().gui.setScreen(new HudEditorScreen(parent, layer));
+            }
+        };
+    }
+
     private static void extract(Layer layer, HudElement original, GuiGraphicsExtractor graphics, DeltaTracker delta) {
         if (hidden(layer)) return;
         HudPlacement placement = placement(layer);
@@ -96,7 +143,8 @@ final class HudLayerSettings {
     }
 
     static boolean hidden(Layer layer) {
-        return RebuildClient.settings().hiddenVanillaLayers.contains(layer.id());
+        // For opt-in overlays, membership records that the player enabled the overlay.
+        return (layer.elements().length == 0) ^ RebuildClient.settings().hiddenVanillaLayers.contains(layer.id());
     }
 
     static void toggleHidden(Layer layer) {
@@ -115,19 +163,23 @@ final class HudLayerSettings {
         else placements.put(layer.id(), value);
     }
 
-    private enum Anchor { BOTTOM, RIGHT, TOP, TOP_RIGHT, CENTER }
+    private enum Anchor { BOTTOM, RIGHT, TOP, TOP_LEFT, TOP_RIGHT, CENTER }
 
     record HitArea(Layer layer, ScreenRectangle bounds) {}
 
     record Layer(String id, String title, Anchor anchor, int dx, int dy, Identifier... elements) {
         int anchorX(int width) {
-            return (anchor == Anchor.RIGHT || anchor == Anchor.TOP_RIGHT ? width : width / 2) + dx;
+            return switch (anchor) {
+                case RIGHT, TOP_RIGHT -> width + dx;
+                case TOP_LEFT -> dx;
+                default -> width / 2 + dx;
+            };
         }
 
         int anchorY(int height) {
             return switch (anchor) {
                 case BOTTOM -> height + dy;
-                case TOP, TOP_RIGHT -> dy;
+                case TOP, TOP_LEFT, TOP_RIGHT -> dy;
                 case RIGHT, CENTER -> height / 2 + dy;
             };
         }

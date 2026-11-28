@@ -1,10 +1,10 @@
 # Rot Client rebuild for Minecraft 26.2
 
-Rot Tools is rebuilding the dashboard and HUD editor before bringing modules back one at a time. The current source build is `0.1.0-dev.21+mc26.2`, with Auto Healing and the Auto Clicker hold delay in local playtest. The owner confirmed Daily Reward Claim in dev.12, Auto Clicker in dev.13, and per-color MSC Black Glass in dev.15. [Current four-edition playtest](https://github.com/rot-tools/Rot-Client/releases/tag/playtest-26.2-rebuild-dev.21). See [edition downloads](../docs/WHICH_JAR.md) for Legal dev.21 and the Plus and Lite references. See the [team handoff](TEAM_HANDOFF.md) for responsibilities and first tasks.
+The Minecraft 26.2 rebuild is at `0.1.0-dev.28+mc26.2`. [Current playtest](https://github.com/rot-tools/Rot-Client/releases/tag/playtest-26.2-rebuild-dev.28) · [Edition downloads](../docs/WHICH_JAR.md) · [Team handoff](TEAM_HANDOFF.md).
 
 | Edition in Prism | Scope of the first playtest |
 | --- | --- |
-| **26.2 Mod Client Illegal** | Primary development edition for the owner's SkyBlock test server. Dashboard, HUD editor, Click GUI, Fullbright and Night, Auto Sprint, AutoCommands, Auto Loadout, Auto Clicker, Daily Reward Claim, Legacy SkyBlock Textures and Auto Healing. |
+| **26.2 Mod Client Illegal** | Primary development edition for the owner's SkyBlock test server. Dashboard, HUD editor, Click GUI, Fullbright and Night, Auto Sprint, AutoCommands, Auto Loadout, Auto Clicker, Daily Reward Claim, Legacy SkyBlock Textures, Auto Healing, Inventory Screen, Auto Experimentation Table, Auto Fishing, Auto Conversation, Auto Harp, Trajectories and Camera Tweaks. |
 | **26.2 Mod Client Legal** | Dashboard and HUD editor. Legal module ports start after the Illegal dashboard and the relevant module have been tested. |
 
 The dashboard reuses Rot Client+'s drawing code, UI font, dashboard dimensions, tab strip and scroll behavior. The HUD landing page has a Hide switch and Settings button for each supported vanilla HUD layer. Click a visible element in the world editor to select it, then drag it, scroll to resize, or use **Position → Default**. Elements that are temporarily absent have a labeled positioning marker when opened through Settings. Illegal saves interface settings in `config/rotclientillegal/interface.json` and Legal uses `config/rotclientlegal/interface.json`.
@@ -20,8 +20,8 @@ cd rebuild-26.2
 
 On Linux and macOS, run `./gradlew build` from the same directory. The build includes `verifyEditions`, which checks Fabric metadata, verifies the shared classes, and checks that Illegal classes and mixins stay out of the Legal JAR. The playable files are:
 
-- `build/libs/RotClientIllegal-0.1.0-dev.21+mc26.2.jar`
-- `build/libs/RotClientLegal-0.1.0-dev.21+mc26.2.jar` (source build). The published Legal playtest is dev.21.
+- `build/libs/RotClientIllegal-0.1.0-dev.28+mc26.2.jar`
+- `build/libs/RotClientLegal-0.1.0-dev.28+mc26.2.jar` (source build). The published Legal playtest is dev.28.
 
 Pass `-PmscBlackGlassPack=<path to MSC-Black-Glass-26.2.zip>` to bundle a
 local copy into Illegal. The module can also read that ZIP by name from the
@@ -121,3 +121,6 @@ handles resource pack activation and order.
 
 Use /rot or /rotclient to open the dashboard. Click GUI provides an optional keyboard shortcut.
 Auto Healing stays idle without the configured healing item in the hotbar and resumes detecting it when reinserted. Removing it during a pending pre-use delay cancels the attempt.
+
+Starred's Ionic 0.0.3 binary is the reference for parts of the Illegal module
+behavior. See the [Ionic attribution](../THIRD_PARTY.md#ionic-003).

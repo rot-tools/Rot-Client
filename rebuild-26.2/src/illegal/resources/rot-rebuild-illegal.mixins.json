@@ -8,18 +8,25 @@
     "AutoClickerMouseMixin",
     "AutoCommandsKeyboardMixin",
     "AutoCommandsWarpMixin",
+    "AutoFishingMovementMixin",
+    "AutoFishingPacketMixin",
     "AutoHealingActionBarMixin",
     "AutoHealingInputMixin",
     "AutoHealingInventoryMixin",
     "AutoHealingGameModeAccessor",
     "BlackGlassPackSourceMixin",
+    "CameraTweaksCameraMixin",
+    "CameraTweaksTypeMixin",
+    "ExperimentPacketMixin",
+    "ExperimentScreenMixin",
     "LegacyItemModelMixin",
     "LegacyTextureDataAccessor",
     "LightmapRenderStateExtractorMixin",
     "LocalPlayerAutoSprintMixin",
     "RewardBookAccessor",
     "RewardBookMixin",
-    "SkyRendererExtractMixin"
+    "SkyRendererExtractMixin",
+    "TrajectoryRenderMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }
