@@ -13,5 +13,6 @@ abstract class TrajectoryRenderMixin {
     @Inject(method = "collectPerFrameRenderThreadGizmos", at = @At("RETURN"))
     private void rotclient$trajectories(CallbackInfoReturnable<Gizmos.TemporaryCollection> cir) {
         IllegalEdition.drawTrajectories();
+        IllegalEdition.drawSlayerModules();
     }
 }

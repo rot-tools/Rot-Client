@@ -18,13 +18,16 @@ final class IllegalSettings {
     private static final Path DIRECTORY = FabricLoader.getInstance().getConfigDir().resolve("rotclientillegal");
     private static final Path FILE = DIRECTORY.resolve("modules.json");
 
+    SlayerModuleSettings slayerModules = new SlayerModuleSettings();
+    boolean animationFix;
+    boolean animationFixSkyblockOnly;
     boolean fullbright;
     boolean alwaysNight;
     boolean forceBoth;
     boolean autoCommands;
     boolean autoSprint;
     boolean clickGui;
-    boolean rewardClaim;
+    volatile boolean rewardClaim;
     boolean legacyTextures;
     boolean autoExperiments;
     boolean experimentSuperpairs = true;
@@ -44,6 +47,8 @@ final class IllegalSettings {
     boolean autoHarp;
     TrajectorySettings trajectories = new TrajectorySettings();
     CameraTweaksSettings cameraTweaks = new CameraTweaksSettings();
+    ViewmodelSettings viewmodel = new ViewmodelSettings();
+    RenderOptimizerSettings renderOptimizer = new RenderOptimizerSettings();
     boolean conversationMulti = true;
     boolean conversationGreen = true;
     int conversationDelay = 4;
@@ -66,6 +71,12 @@ final class IllegalSettings {
                     restored.trajectories.normalize();
                     if (restored.cameraTweaks == null) restored.cameraTweaks = new CameraTweaksSettings();
                     restored.cameraTweaks.normalize();
+                    if (restored.viewmodel == null) restored.viewmodel = new ViewmodelSettings();
+                    restored.viewmodel.normalize();
+                    if(restored.slayerModules==null) restored.slayerModules=new SlayerModuleSettings();
+                    restored.slayerModules.normalize();
+                    if (restored.renderOptimizer == null) restored.renderOptimizer = new RenderOptimizerSettings();
+                    if (restored.renderOptimizer.vignetteMode == null) restored.renderOptimizer.vignetteMode = RenderOptimizerSettings.VignetteMode.NONE;
                     if (restored.blackGlass == null) restored.blackGlass = BlackGlassSettings.OFF;
                     restored.experimentDelayMs = AutoExperimentsPolicy.clampClickDelay(restored.experimentDelayMs);
                     restored.experimentDelayVarietyMs = AutoExperimentsPolicy.clampDelayVariety(restored.experimentDelayVarietyMs);

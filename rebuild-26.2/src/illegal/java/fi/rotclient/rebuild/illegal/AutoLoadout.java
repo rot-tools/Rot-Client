@@ -24,6 +24,10 @@ public final class AutoLoadout {
         this.settings = settings;
     }
 
+    void clear() {
+        pending = null;
+    }
+
     public boolean onKey(long window, int action, KeyEvent event) {
         if (!settings.enabled || action != GLFW.GLFW_PRESS || event.modifiers() != 0) return false;
         int binding = settings.slotForKey(event.key());

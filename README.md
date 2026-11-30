@@ -1,14 +1,23 @@
 <p align="center"><img src="src/main/resources/assets/rotclient/icon.png" alt="Rot Client" width="100"></p>
 
-# Rot Client for Minecraft 26.2
+# Rot Client
 
-Made by **Rot Tools**. Current development starts with **Rot Client Illegal dev.28**, rebuilding features individually on the existing dashboard and HUD foundation.
+Made by **Rot Tools**. The current development build is **Rot Client Illegal for Minecraft 26.3**, ported from the 26.2 rebuild with all 22 modules.
+
+**[Download rot.jar](https://github.com/rot-tools/Rot-Client/releases/download/playtest-26.3-rebuild-dev.3/rot.jar)** · [26.3 playtest notes](https://github.com/rot-tools/Rot-Client/releases/tag/playtest-26.3-rebuild-dev.3) · [Community Discord](https://discord.gg/XFhFukRTrZ)
+
+Use Minecraft 26.3, Java 25, Fabric Loader 0.19.5 or newer and Fabric API for 26.3. Use one Rot Client edition per Prism instance. The Discord icon beside Back in the dashboard opens Minecraft's link confirmation.
+
+The 26.3 port includes the dashboard, HUD editor, and the View Model, Render Optimizer, Animation Fix, Auto Soulcry, Boss ESP and Miniboss ESP modules added after the previous published 26.2 playtest. It adapts input, rendering, resource packs and container hooks for 26.3. All 55 tests passed on dev.2. In a separate 26.3 client, the audit opened 17 settings screens and toggled each module in a local world. [Module-by-module playtest checklist](rebuild-26.3/PORT-26.3.md)
+
+## Previous 26.2 playtest
+
 
 **[Download Illegal dev.28](https://github.com/rot-tools/Rot-Client/releases/download/playtest-26.2-rebuild-dev.28/RotClientIllegal-0.1.0-dev.28%2Bmc26.2.jar)** · [All four editions](https://github.com/rot-tools/Rot-Client/releases/tag/playtest-26.2-rebuild-dev.28) · [Checksums](https://github.com/rot-tools/Rot-Client/releases/download/playtest-26.2-rebuild-dev.28/SHA256SUMS.txt)
 
 | Edition | Download | Role |
 | --- | --- | --- |
-| **Rot Client Illegal dev.28** | [Download JAR](https://github.com/rot-tools/Rot-Client/releases/download/playtest-26.2-rebuild-dev.28/RotClientIllegal-0.1.0-dev.28%2Bmc26.2.jar) | Primary Minecraft 26.2 development and test edition, maintained by the project owner. |
+| **Rot Client Illegal dev.28** | [Download JAR](https://github.com/rot-tools/Rot-Client/releases/download/playtest-26.2-rebuild-dev.28/RotClientIllegal-0.1.0-dev.28%2Bmc26.2.jar) | Previous published 26.2 test edition, maintained by the project owner. |
 | **Rot Client Legal dev.28** | [Download JAR](https://github.com/rot-tools/Rot-Client/releases/download/playtest-26.2-rebuild-dev.28/RotClientLegal-0.1.0-dev.28%2Bmc26.2.jar) | Shared dashboard and HUD foundation, developed by the collaborator. |
 | Rot Client+ 2.0.11 | [Reference JAR](https://github.com/rot-tools/Rot-Client/releases/download/playtest-26.2-rebuild-dev.28/RotClientPlus-2.0.11%2Bmc26.2.jar) | Previous full client, preserved as a feature and source reference. |
 | Rot Client Lite 2.0.11 | [Reference JAR](https://github.com/rot-tools/Rot-Client/releases/download/playtest-26.2-rebuild-dev.28/RotClient-2.0.11%2Bmc26.2.jar) | Previous HUD/QoL edition, preserved as a reference. |
@@ -76,7 +85,7 @@ The owner reported working Inventory Screen, Auto Experimentation Table, Auto Fi
 - Review each candidate feature for Legal and test it there separately before accepting it.
 - Use `development` as the integration branch and a `codex/` feature branch for individual changes. Fetch before integrating collaborator work. `main` holds tested stable releases.
 
-Open **`rebuild-26.2/` in VS Code**. Run `gradlew.bat build` from that directory with Java 25. The root Gradle project builds the previous Plus/Lite line.
+Open **`rebuild-26.3/` in VS Code** and run `gradlew.bat build` with Java 25. The Illegal artifact is `rebuild-26.3/build/libs/rot.jar`. The 26.2 rebuild sources remain in `rebuild-26.2/`. The root Gradle project builds the previous Plus/Lite line.
 
 [Source/build guide](rebuild-26.2/README.md) · [Team handoff](rebuild-26.2/TEAM_HANDOFF.md) · [Current project state](docs/PROJECT_STATE.md) · [Roadmap](docs/REBUILD_ROADMAP.md) · [Previous Plus/Lite documentation](docs/archive/PLUS_LITE_README.md)
 
@@ -84,4 +93,4 @@ Open **`rebuild-26.2/` in VS Code**. Run `gradlew.bat build` from that directory
 
 Rot Tools maintains the project. The UI font retains its OFL notice, AutoCommands retains its MIT notice, and resource packs retain their attribution. The Illegal edition carries an attribution notice for Starred's Ionic 0.0.3. [License](LICENSE) · [Third-party notices](THIRD_PARTY.md) · [NOTICE](NOTICE)
 
-[Report an issue](https://github.com/rot-tools/Rot-Client/issues) · [Community Discord](https://discord.gg/8UpMfvZugq) · [Brand palette and icon notes](docs/BRANDING.md)
+[Report an issue](https://github.com/rot-tools/Rot-Client/issues) · [Community Discord](https://discord.gg/XFhFukRTrZ) · [Brand palette and icon notes](docs/BRANDING.md)

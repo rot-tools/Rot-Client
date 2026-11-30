@@ -41,11 +41,13 @@ final class RewardClaim {
         ClientReceiveMessageEvents.GAME_CANCELED.register((message, overlay) -> {
             if (!overlay) onGameMessage(message);
         });
-        ClientPlayConnectionEvents.DISCONNECT.register((connection, client) -> {
-            pending = null;
-            lastLink = null;
-            announcedLink = null;
-        });
+        ClientPlayConnectionEvents.DISCONNECT.register((connection, client) -> clear());
+    }
+
+    void clear() {
+        pending = null;
+        lastLink = null;
+        announcedLink = null;
     }
 
     private void onGameMessage(Component message) {
@@ -122,17 +124,18 @@ final class RewardClaim {
         URI link = RewardClaimPolicy.fetchUrl(id);
         session.sendAsync(request(link, "text/html").GET().build(), HttpResponse.BodyHandlers.ofString())
                 .thenApply(response -> {
+                    if (!settings.rewardClaim) return null;
                     if (response.statusCode() != 200) throw new IllegalStateException("Reward page unavailable.");
                     return RewardClaimPolicy.parsePage(response.body(), id);
                 })
                 .whenComplete((page, error) -> client.execute(() -> {
-                    if (pending != current || client.getConnection() != connection) return;
+                    if (!settings.rewardClaim || pending != current || client.getConnection() != connection) return;
                     pending = null;
                     if (current.loading != null && client.gui.screen() != current.loading) return;
-                    if (error != null || !settings.rewardClaim) {
+                    if (error != null || page == null) {
                         lastLink = null;
                         if (current.loading != null) current.loading.showFailure();
-                        else if (settings.rewardClaim) notice(client, "Could not load Daily Rewards. Open the official link.");
+                        else notice(client, "Could not load Daily Rewards. Open the official link.");
                         return;
                     }
                     Screen parent = returnScreen(client.gui.screen());
@@ -177,7 +180,7 @@ final class RewardClaim {
         session.sendAsync(request(claimLink, "application/json,text/plain")
                 .POST(HttpRequest.BodyPublishers.noBody()).build(), HttpResponse.BodyHandlers.ofString())
                 .whenComplete((response, error) -> client.execute(() -> {
-                    if (client.getConnection() != connection) return;
+                    if (!settings.rewardClaim || client.getConnection() != connection) return;
                     boolean sent = error == null && response.statusCode() >= 200 && response.statusCode() < 300;
                     if (sent && RewardClaimPolicy.successfulClaim(response.body())) {
                         notice(client, "Claimed " + reward.title() + ".");

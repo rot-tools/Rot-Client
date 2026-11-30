@@ -133,6 +133,8 @@ tasks.register('verifyEditions') {
                 assert testJar.getEntry('fi/rotclient/rebuild/illegal/CameraTweaksSettings.class') != null
                 assert testJar.getEntry('fi/rotclient/rebuild/illegal/mixin/CameraTweaksCameraMixin.class') != null
                 assert testJar.getEntry('fi/rotclient/rebuild/illegal/mixin/CameraTweaksTypeMixin.class') != null
+                assert testJar.getEntry('fi/rotclient/rebuild/illegal/mixin/ViewmodelHeldItemMixin.class') != null
+                assert testJar.getEntry('fi/rotclient/rebuild/illegal/mixin/ViewmodelSwingMixin.class') != null
                 assert testJar.getEntry('assets/rotclient_rebuild/data/ionic-fishing-messages.txt') != null
                 assert publicJar.getEntry('assets/rotclient_rebuild/data/ionic-fishing-messages.txt') == null
                 assert testJar.getEntry('fi/rotclient/rebuild/illegal/mixin/ExperimentScreenMixin.class') != null

@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class RewardBookMixin {
     @Inject(method = "setScreen", at = @At("HEAD"), cancellable = true)
     private void rotRebuild$openRewards(Screen screen, CallbackInfo callback) {
-        if (screen instanceof BookViewScreen book
+        if (IllegalEdition.rewardClaimEnabled() && screen instanceof BookViewScreen book
                 && IllegalEdition.openRewardBook(book, ((RewardBookAccessor) book).rotRebuild$getBookAccess())) {
             callback.cancel();
         }

@@ -44,9 +44,10 @@ public final class AutoCommandsClient {
         instance = this;
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
         ClientSendMessageEvents.COMMAND.register(raw -> {
+            if (!enabled()) return;
             Minecraft client = Minecraft.getInstance();
             var listener = client.getConnection();
-            if (!enabled() || listener == null || client.player == null || !client.player.isAlive()) return;
+            if (listener == null || client.player == null || !client.player.isAlive()) return;
             var command = new CommandShortcut("/" + raw, "", "");
             if (!command.isTravelCommand()) return;
             var destination = WarpCatalog.find(WarpCatalog.normalized(command.command()));
@@ -117,10 +118,11 @@ public final class AutoCommandsClient {
     }
 
     private boolean isPendingOn(ClientPacketListener listener) {
-        return warp != null && listener != null && listener.getConnection() == warpConnection;
+        return warp != null && enabled() && listener != null && listener.getConnection() == warpConnection;
     }
 
     private void onServerMessage(Component message) {
+        if (warp == null || !enabled()) return;
         Minecraft client = Minecraft.getInstance();
         if (!isPendingOn(client.getConnection())) return;
         String reason = WarpFeedback.failure(message.getString());
@@ -128,11 +130,23 @@ public final class AutoCommandsClient {
     }
 
     private void tick(Minecraft client) {
+        if (warp == null && popup.notice() == null) return;
+        if (!enabled()) {
+            popup.clear();
+            popupConnection = null;
+            resetWarp();
+            return;
+        }
         var listener = client.getConnection();
         Connection connection = listener == null ? null : listener.getConnection();
-        if (popupConnection != connection || !enabled()) popup.clear();
+        if (popupConnection != connection) {
+            popup.clear();
+            popupConnection = null;
+        } else if (popup.notice() == null) {
+            popupConnection = null;
+        }
         if (warp == null) return;
-        if (!enabled() || (connection != null && connection != warpConnection)
+        if ((connection != null && connection != warpConnection)
                 || client.gui.screen() instanceof DisconnectedScreen || (client.player != null && !client.player.isAlive())) {
             resetWarp();
             return;
@@ -175,5 +189,6 @@ public final class AutoCommandsClient {
         if (!enabled() || popup.notice() == null) return;
         float opacity = popup.opacity(System.nanoTime(), config.durationSeconds);
         if (opacity > 0.02f) PopupRenderer.draw(graphics, config, popup.notice(), opacity);
+        if (popup.notice() == null) popupConnection = null;
     }
 }

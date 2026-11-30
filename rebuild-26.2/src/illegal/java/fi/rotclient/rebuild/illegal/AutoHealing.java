@@ -37,10 +37,7 @@ final class AutoHealing {
             if (overlay) observeActionBar(message);
         });
         ClientPlayConnectionEvents.DISCONNECT.register((connection, client) -> {
-            sequence.reset();
-            owner = null;
-            level = null;
-            observation = null;
+            clearSession();
             nextUseAt = System.nanoTime();
             nextScanAt = nextUseAt;
         });
@@ -57,7 +54,13 @@ final class AutoHealing {
     void updateEnabled(boolean enabled) {
         settings.enabled = enabled;
         stop(Minecraft.getInstance());
+        clearSession();
+    }
+
+    private void clearSession() {
         sequence.reset();
+        owner = null;
+        level = null;
         observation = null;
     }
 

@@ -1,6 +1,7 @@
 package fi.rotclient.rebuild.illegal.mixin;
 
 import fi.rotclient.rebuild.illegal.FullbrightNightRuntime;
+import fi.rotclient.rebuild.illegal.IllegalEdition;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SkyRenderer;
@@ -19,6 +20,6 @@ abstract class SkyRendererExtractMixin {
             Camera camera,
             SkyRenderState state,
             CallbackInfo callback) {
-        FullbrightNightRuntime.applyNightSky(state);
+        if (IllegalEdition.alwaysNightEnabled()) FullbrightNightRuntime.applyNightSky(state);
     }
 }

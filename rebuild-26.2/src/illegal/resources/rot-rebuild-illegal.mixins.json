@@ -26,7 +26,26 @@
     "RewardBookAccessor",
     "RewardBookMixin",
     "SkyRendererExtractMixin",
-    "TrajectoryRenderMixin"
+    "TrajectoryRenderMixin",
+    "ViewmodelHeldItemMixin",
+    "ViewmodelSwingMixin",
+    "OptimizerArrowsMixin",
+    "OptimizerBlockMixin",
+    "OptimizerEntityFireMixin",
+    "OptimizerEntityMixin",
+    "OptimizerFireMixin",
+    "OptimizerHudMixin",
+    "OptimizerParticleMixin",
+    "OptimizerRecipeMixin",
+    "OptimizerTooltipMixin",
+    "OptimizerBlockDisplayAccessor",
+    "OptimizerFogMixin",
+    "OptimizerNauseaMixin",
+    "OptimizerPickupMixin",
+    "OptimizerLocalParticleMixin",
+    "AnimationFixPacketMixin"
   ],
-  "injectors": { "defaultRequire": 1 }
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

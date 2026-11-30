@@ -27,6 +27,7 @@ public final class IllegalEdition implements ClientEdition {
     public static final int REPLACE_VANILLA_ATTACK = 8;
     public static final int REPLACE_VANILLA_USE = 16;
     private static IllegalSettings settings = new IllegalSettings();
+    private static SlayerModules slayerModules;
     private static AutoLoadout autoLoadout;
     private static AutoClicker autoClicker;
     private static AutoHealing autoHealing;
@@ -42,6 +43,11 @@ public final class IllegalEdition implements ClientEdition {
     @Override
     public void initialize() {
         settings = IllegalSettings.load();
+        slayerModules = new SlayerModules(settings.slayerModules);
+        net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register((player,world,hand,entity,hit) -> {
+            if(world.isClientSide()) slayerModules.attack(Minecraft.getInstance(), entity);
+            return net.minecraft.world.InteractionResult.PASS;
+        });
         autoLoadout = new AutoLoadout(settings.autoLoadout);
         autoClicker = new AutoClicker(settings.autoClicker);
         autoHealing = new AutoHealing(settings.autoHealing);
@@ -56,14 +62,49 @@ public final class IllegalEdition implements ClientEdition {
         autoFishing.register();
         autoConversation = new AutoConversation(settings);
         autoConversation.register();
-        ClientTickEvents.START_CLIENT_TICK.register(autoClicker::tick);
-        ClientTickEvents.START_CLIENT_TICK.register(client -> autoHarp.tick(client, settings.autoHarp));
+        ClientTickEvents.START_CLIENT_TICK.register(client -> {
+            slayerModules.tick(client);
+            if (settings.autoClicker.enabled) autoClicker.tick(client);
+            if (settings.autoHarp) autoHarp.tick(client);
+        });
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
     }
 
     @Override
     public List<ModuleCard> modules() {
         return List.of(
+                new ModuleCard("auto_soulcry","Auto Soulcry","Use a held katana's Soulcry ability during slayer combat.",Category.SLAYER,
+                        List.of(new Toggle("Auto Soulcry",()->settings.slayerModules.soulcry,v->{settings.slayerModules.soulcry=v;slayerModules.reset();settings.save();}),
+                        new Action("Soulcry settings",parent->Minecraft.getInstance().gui.setScreen(new SlayerModuleScreen(parent,settings,0))))),
+                new ModuleCard("boss_esp","Boss ESP","Highlight your slayer boss.",Category.SLAYER,
+                        List.of(new Toggle("Boss ESP",()->settings.slayerModules.boss.enabled,v->{settings.slayerModules.boss.enabled=v;settings.save();}),
+                        new Action("Boss ESP settings",parent->Minecraft.getInstance().gui.setScreen(new SlayerModuleScreen(parent,settings,1))))),
+                new ModuleCard("miniboss_esp","Miniboss ESP","Highlight normal and special slayer minibosses.",Category.SLAYER,
+                        List.of(new Toggle("Miniboss ESP",()->settings.slayerModules.mini.enabled,v->{settings.slayerModules.mini.enabled=v;settings.save();}),
+                        new Action("Miniboss ESP settings",parent->Minecraft.getInstance().gui.setScreen(new SlayerModuleScreen(parent,settings,2))))),
+                new ModuleCard("animation_fix", "Animation Fix",
+                        "Prevent sneaking and swimming animations from playing twice.", Category.RENDER,
+                        List.of(new Toggle("Animation Fix", () -> settings.animationFix, value -> {
+                            settings.animationFix = value;
+                            settings.save();
+                        }), new Toggle("SkyBlock Only", () -> settings.animationFixSkyblockOnly, value -> {
+                            settings.animationFixSkyblockOnly = value;
+                            settings.save();
+                        }))),
+                new ModuleCard("viewmodel", "View Model",
+                        "Customize first-person item position, scale, rotation and swing.", Category.RENDER,
+                        List.of(new Toggle("View Model", () -> settings.viewmodel.enabled, value -> {
+                            settings.viewmodel.enabled = value;
+                            settings.save();
+                        }), new Action("View model settings", parent -> Minecraft.getInstance().gui.setScreen(
+                                new ViewmodelScreen(parent, settings))))),
+                new ModuleCard("render_optimizer", "Render Optimizer",
+                        "Choose client-side visual elements to suppress.", Category.RENDER,
+                        List.of(new Toggle("Render Optimizer", () -> settings.renderOptimizer.enabled, value -> {
+                            settings.renderOptimizer.enabled = value;
+                            settings.save();
+                        }), new Action("Render settings", parent -> Minecraft.getInstance().gui.setScreen(
+                                new RenderOptimizerScreen(parent, settings))))),
                 new ModuleCard("camera_tweaks", "Camera Tweaks",
                         "Customize third-person perspective, collision and distance.", Category.RENDER,
                         List.of(new Toggle("Camera Tweaks", () -> settings.cameraTweaks.enabled, value -> {
@@ -105,6 +146,7 @@ public final class IllegalEdition implements ClientEdition {
                         "Reel in fishing bites, recast and optionally use a catch ability.", Category.FISHING,
                         List.of(new Toggle("Auto Fishing", () -> settings.autoFishing.enabled, enabled -> {
                             settings.autoFishing.enabled = enabled;
+                            if (!enabled) autoFishing.reset(Minecraft.getInstance());
                             settings.save();
                         }), new Action("Fishing settings", parent -> Minecraft.getInstance().gui.setScreen(
                                 new AutoFishingScreen(parent, settings))))),
@@ -164,6 +206,7 @@ public final class IllegalEdition implements ClientEdition {
                         "Equip a saved loadout with a hotkey on the designated test server.", Category.UTILITIES,
                         List.of(new Toggle("Auto Loadout", () -> settings.autoLoadout.enabled, enabled -> {
                             settings.autoLoadout.enabled = enabled;
+                            if (!enabled) autoLoadout.clear();
                             settings.save();
                         }), new Action("Edit timing and keybinds", parent ->
                                 Minecraft.getInstance().gui.setScreen(new AutoLoadoutScreen(parent, settings))))),
@@ -171,6 +214,7 @@ public final class IllegalEdition implements ClientEdition {
                         "Open Hypixel daily rewards with item icons and streak details.", Category.INTERFACE,
                         List.of(new Toggle("Daily Reward Claim", () -> settings.rewardClaim, value -> {
                             settings.rewardClaim = value;
+                            if (!value) rewardClaim.clear();
                             settings.save();
                         }))),
                 new ModuleCard("legacy_textures", "Legacy SkyBlock Textures",
@@ -192,6 +236,7 @@ public final class IllegalEdition implements ClientEdition {
                         "Repeat attack or use while holding an input in a test world.", Category.COMBAT,
                         List.of(new Toggle("Auto Clicker", () -> settings.autoClicker.enabled, value -> {
                                     settings.autoClicker.enabled = value;
+                                    if (!value) autoClicker.reset();
                                     settings.save();
                                 }),
                                 new Action("Clicker settings", parent ->
@@ -199,7 +244,7 @@ public final class IllegalEdition implements ClientEdition {
     }
 
     public static int autoClickerActions(Minecraft client) {
-        return autoClicker == null ? 0 : autoClicker.takeActions(client);
+        return settings.autoClicker.enabled && autoClicker != null ? autoClicker.takeActions(client) : 0;
     }
 
     public static void observeExperimentPacket(int containerId, int slot) {
@@ -221,6 +266,25 @@ public final class IllegalEdition implements ClientEdition {
     public static boolean skipFrontCamera() {
         var camera = settings.cameraTweaks;
         return camera.enabled && camera.noFront;
+    }
+
+    public static void drawSlayerModules() { if(slayerModules!=null) slayerModules.render(Minecraft.getInstance()); }
+
+    public static boolean animationFixActive() {
+        if (!settings.animationFix) return false;
+        if (!settings.animationFixSkyblockOnly) return true;
+        var client = Minecraft.getInstance();
+        if (client.level == null) return false;
+        var sidebar = client.level.getScoreboard().getDisplayObjective(
+                net.minecraft.world.scores.DisplaySlot.SIDEBAR);
+        return sidebar != null && sidebar.getDisplayName().getString()
+                .replaceAll("\\u00a7.", "").toUpperCase(java.util.Locale.ROOT).contains("SKYBLOCK");
+    }
+
+    public static RenderOptimizerSettings renderOptions() { return settings.renderOptimizer; }
+
+    static ViewmodelSettings viewmodelSettings() {
+        return settings.viewmodel;
     }
 
     public static boolean cameraClipEnabled() {
@@ -247,27 +311,31 @@ public final class IllegalEdition implements ClientEdition {
     }
 
     public static void autoClickerMouseReleased(Minecraft client, int button) {
-        if (autoClicker != null) autoClicker.mouseReleased(client, button);
+        if (settings.autoClicker.enabled && autoClicker != null) autoClicker.mouseReleased(client, button);
     }
 
     public static void observeHealingActionBar(Component component) {
-        if (autoHealing != null) autoHealing.observeActionBar(component);
+        if (settings.autoHealing.enabled && autoHealing != null) autoHealing.observeActionBar(component);
     }
 
     public static void healingSlotChanged(net.minecraft.world.entity.player.Inventory inventory, int slot) {
-        if (autoHealing != null) autoHealing.selectedSlotChanged(inventory, slot);
+        if (healingSequenceActive()) autoHealing.selectedSlotChanged(inventory, slot);
     }
 
     public static boolean healingSequenceActive() {
-        return autoHealing != null && autoHealing.active();
+        return settings.autoHealing.enabled && autoHealing != null && autoHealing.active();
     }
 
     public static void afterInputAutoHealing(Minecraft client) {
-        if (autoHealing != null) autoHealing.afterInput(client);
+        if (settings.autoHealing.enabled && autoHealing != null) autoHealing.afterInput(client);
     }
 
     public static boolean openRewardBook(BookViewScreen book, BookViewScreen.BookAccess access) {
         return rewardClaim != null && rewardClaim.openBook(book, access);
+    }
+
+    public static boolean rewardClaimEnabled() {
+        return settings.rewardClaim;
     }
 
     public static boolean legacyTexturesEnabled() {
@@ -287,7 +355,7 @@ public final class IllegalEdition implements ClientEdition {
     }
 
     public static boolean handleAutoLoadoutKey(long window, int action, KeyEvent event) {
-        return autoLoadout != null && autoLoadout.onKey(window, action, event);
+        return settings.autoLoadout.enabled && autoLoadout != null && autoLoadout.onKey(window, action, event);
     }
 
     public static boolean loadoutKeyAssigned(int key) {
@@ -327,10 +395,14 @@ public final class IllegalEdition implements ClientEdition {
     }
 
     private void tick(Minecraft client) {
-        autoLoadout.tick(client);
+        if (settings.autoLoadout.enabled) autoLoadout.tick(client);
         if (settings.autoExperiments) autoExperiments.tick(client);
-        autoFishing.tick(client);
-        autoConversation.tick(client);
+        if (settings.autoFishing.enabled) autoFishing.tick(client);
+        if (settings.autoConversation) autoConversation.tick(client);
+        if (!settings.clickGui && !validPollKey(settings.autoSprintKey)) {
+            sprintWasDown = dashboardWasDown = false;
+            return;
+        }
         long handle = client.getWindow().handle();
         boolean sprintDown = keyDown(handle, settings.autoSprintKey);
         boolean dashboardDown = settings.clickGui && keyDown(handle, settings.clickGuiKey);
@@ -356,8 +428,11 @@ public final class IllegalEdition implements ClientEdition {
     }
 
     private static boolean keyDown(long handle, int key) {
-        return key >= GLFW.GLFW_KEY_SPACE && key <= GLFW.GLFW_KEY_LAST
-                && GLFW.glfwGetKey(handle, key) == GLFW.GLFW_PRESS;
+        return validPollKey(key) && GLFW.glfwGetKey(handle, key) == GLFW.GLFW_PRESS;
+    }
+
+    private static boolean validPollKey(int key) {
+        return key >= GLFW.GLFW_KEY_SPACE && key <= GLFW.GLFW_KEY_LAST;
     }
 
     private static int configurableKey(int key) {

@@ -35,6 +35,7 @@ public final class FullbrightNightRuntime {
             duskRunning = false;
             latched = false;
             startPose = null;
+            lastLevel = null;
             return;
         }
         if (wasEnabled) {

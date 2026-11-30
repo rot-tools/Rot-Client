@@ -1,29 +1,15 @@
-# Minecraft 26.2 roadmap
+# Rot Client rebuild roadmap
 
-Updated 2026-11-28.
+Updated 2026-11-30.
 
-| Priority | Work | Validation needed |
+| Priority | Work | Validation |
 | --- | --- | --- |
-| Now | Illegal dev.28 published after owner playtest | Owner selects the next module when ready |
-| Now | Legal dev.28 dashboard and HUD foundation | Collaborator clean-config launch, search, layouts, status-effect hiding and persistence |
-| Next | Fix feedback from those playtests | Repeat each reported reproduction |
-| Next | Owner selects the next Illegal feature | Implement a small slice, build, test and playtest |
-| After feature validation | Review suitable functionality for Legal | Collaborator implements/reviews the Legal version and tests it independently |
-| Later | Legal public distribution preparation | Gameplay, packaging, licensing, asset provenance and platform review |
+| Now | Minecraft 26.3 Illegal dev.3 playtest | All 22 modules build and toggle in a local world. Check individual SkyBlock features using the port checklist. |
+| Now | Dashboard Discord invite | Verify the corner icon and Minecraft link confirmation. |
+| Next | Triage feedback from 26.3 Test | Reproduce and fix each reported module issue before moving on. |
+| Next | Legal dashboard and HUD validation | Collaborator checks a clean profile, search, layout persistence and status effects. |
+| Later | Review individually tested features for Legal | Review behavior, source and asset provenance, and platform rules before publication. |
 
-## Edition history
+The 26.2 rebuild and previous Plus/Lite editions remain available as historical playtests and source references.
 
-- Illegal dev.28 is the active full development edition, with sixteen modules.
-- Legal dev.28 is the shared dashboard/HUD starting point for the collaborator.
-- Rot Client+ 2.0.11 is the previous full client and implementation reference.
-- Rot Client Lite 2.0.11 is the previous HUD/QoL client and implementation reference.
-- Other Minecraft versions and the old tracker/dungeon batches remain historical until explicitly reopened.
-
-## Validation language
-
-Owner-reported gameplay confirmation, local UI observation and automated tests
-are recorded separately. The full legacy module catalog is historical context.
-Each feature enters the rebuild through an explicit implementation and test pass.
-
-The local living workbook retains the legacy backlog while its Overview and
-Active 26.2 Roadmap sheet describe current work.
+[26.3 module checklist](../rebuild-26.3/PORT-26.3.md) · [Community Discord](https://discord.gg/XFhFukRTrZ)

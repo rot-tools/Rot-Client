@@ -24,6 +24,6 @@ abstract class LightmapRenderStateExtractorMixin {
             state.brightness = 1.0F;
             return;
         }
-        FullbrightNightRuntime.applyNightLightmap(state);
+        if (IllegalEdition.alwaysNightEnabled()) FullbrightNightRuntime.applyNightLightmap(state);
     }
 }

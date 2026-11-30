@@ -17,7 +17,11 @@ public final class PopupState {
     public float opacity(long now, double seconds) {
         if (notice == null) return 0;
         double elapsed = (now - started) / 1_000_000_000.0;
-        if (elapsed < 0 || elapsed >= seconds) return 0;
+        if (elapsed >= seconds) {
+            clear();
+            return 0;
+        }
+        if (elapsed < 0) return 0;
         double fadeIn = Math.min(0.15, seconds * 0.15);
         double fadeOut = Math.min(0.4, seconds * 0.25);
         return (float) Math.min(1.0, Math.min(elapsed / fadeIn, (seconds - elapsed) / fadeOut));

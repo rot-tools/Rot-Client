@@ -29,12 +29,17 @@ final class AutoClicker {
         this.settings = settings;
     }
 
+    void reset() {
+        actions = 0;
+        level = null;
+        left.disarm();
+        right.disarm();
+    }
+
     void tick(Minecraft client) {
         actions = 0;
         if (!settings.enabled || !inPlayableWorld(client)) {
-            level = null;
-            left.disarm();
-            right.disarm();
+            reset();
             return;
         }
         if (level != client.level) {

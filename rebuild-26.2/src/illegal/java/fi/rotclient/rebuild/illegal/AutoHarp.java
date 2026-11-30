@@ -12,8 +12,8 @@ final class AutoHarp {
     private final AutoHarpPolicy notes = new AutoHarpPolicy();
     private AbstractContainerScreen<?> activeScreen;
 
-    void tick(Minecraft client, boolean enabled) {
-        if (!enabled || client.player == null || client.gameMode == null || client.level == null
+    void tick(Minecraft client) {
+        if (client.player == null || client.gameMode == null || client.level == null
                 || !(client.gui.screen() instanceof AbstractContainerScreen<?> screen)
                 || !(screen.getMenu() instanceof ChestMenu menu)
                 || menu != client.player.containerMenu || menu.getType() != MenuType.GENERIC_9x6

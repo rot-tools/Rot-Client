@@ -43,7 +43,7 @@ The sections below describe the previous Plus and Lite build line and archived p
   <img src="https://img.shields.io/badge/Minecraft-26.2-2ea44f?logo=minecraft&logoColor=white" alt="Minecraft 26.2">
   <img src="https://img.shields.io/badge/Java-25-f89820?logo=openjdk&logoColor=white" alt="Java 25">
   <img src="https://img.shields.io/badge/Fabric-0.19.3-dbd0b4" alt="Fabric 0.19.3">
-  <a href="https://discord.gg/8UpMfvZugq"><img src="https://img.shields.io/badge/Discord-community-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
+  <a href="https://discord.gg/XFhFukRTrZ"><img src="https://img.shields.io/badge/Discord-community-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
 </p>
 
 <p align="center">
@@ -53,7 +53,7 @@ The sections below describe the previous Plus and Lite build line and archived p
   <a href="#features">Features</a> ·
   <a href="#commands">Commands</a> ·
   <a href="#privacy">Privacy</a> ·
-  <a href="https://discord.gg/8UpMfvZugq">Discord</a>
+  <a href="https://discord.gg/XFhFukRTrZ">Discord</a>
 </p>
 
 Rot Client is an independent community project. It is **not** affiliated with,

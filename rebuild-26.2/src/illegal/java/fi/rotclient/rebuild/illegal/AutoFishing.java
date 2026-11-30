@@ -204,7 +204,7 @@ final class AutoFishing {
         recastDeadline = due + 20;
     }
 
-    private void reset(Minecraft client) {
+    void reset(Minecraft client) {
         if (owner != null && owner == client.player) cancel(owner, true);
         owner = null;
         lastPulled = null;
