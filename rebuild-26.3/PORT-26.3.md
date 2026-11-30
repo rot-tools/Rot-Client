@@ -1,6 +1,6 @@
-# Minecraft 26.3 Illegal playtest
+# Rot for Minecraft 26.3
 
-The 26.3 project starts from the current 26.2 Illegal dev.34 source, including its local changes. Build from `rebuild-26.3` with Java 25, Fabric Loader 0.19.5, and Fabric API 0.160.5+26.3. The Illegal build produces `build/libs/rot.jar`. Pass `-PmscBlackGlassPack=<path-to-source-zip>` to include the existing Black Glass assets.
+The 26.3 project starts from the current 26.2 Illegal dev.34 source, including its local changes. Build from `rebuild-26.3` with Java 25, Fabric Loader 0.19.5, and Fabric API 0.160.5+26.3. The Rot build produces `build/libs/Rot.jar`. Minecraft 26.3 is the sole active development target. Pass `-PmscBlackGlassPack=<path-to-source-zip>` to include the existing Black Glass assets.
 
 ## Port order and gameplay checks
 

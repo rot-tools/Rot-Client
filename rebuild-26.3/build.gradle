@@ -57,7 +57,7 @@ tasks.withType(JavaCompile).configureEach {
 
 def editions = [
     legal: [id: 'rotclientlegal', name: '26.3 Mod Client Legal', other: 'rotclientillegal'],
-    illegal: [id: 'rotclientillegal', name: '26.3 Mod Client Illegal', other: 'rotclientlegal']
+    illegal: [id: 'rotclientillegal', name: 'Rot', other: 'rotclientlegal']
 ]
 
 def writeMetadata = tasks.register('writeEditionMetadata') {
@@ -96,7 +96,7 @@ tasks.named('jar', Jar) {
 }
 
 def illegalJar = tasks.register('illegalJar', Jar) {
-    archiveFileName = 'rot.jar'
+    archiveFileName = 'Rot.jar'
     dependsOn writeMetadata
     from layout.buildDirectory.dir('edition-metadata/illegal')
     from sourceSets.main.output
@@ -118,6 +118,7 @@ tasks.register('verifyEditions') {
                 def illegalMetadata = metadata(testJar)
                 assert legalMetadata.id == 'rotclientlegal' && legalMetadata.mixins == ['rot-rebuild-ui.mixins.json']
                 assert !legalMetadata.entrypoints.containsKey('rot-rebuild-edition')
+                assert illegalMetadata.name == 'Rot' && illegal.name == 'Rot.jar'
                 assert illegalMetadata.id == 'rotclientillegal' &&
                     illegalMetadata.mixins == ['rot-rebuild-ui.mixins.json', 'rot-rebuild-illegal.mixins.json']
                 assert legalMetadata.breaks.keySet() == ['rotclient', 'rotclientplus', 'rotclientillegal'] as Set

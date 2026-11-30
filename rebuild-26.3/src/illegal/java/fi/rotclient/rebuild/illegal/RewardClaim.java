@@ -197,6 +197,6 @@ final class RewardClaim {
     }
 
     private static void notice(Minecraft client, String text) {
-        if (client.player != null) client.player.sendSystemMessage(Component.literal("[Rot Client] " + text));
+        if (client.player != null) client.player.sendSystemMessage(Component.literal("[Rot] " + text));
     }
 }

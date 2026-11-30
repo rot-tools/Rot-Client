@@ -70,6 +70,6 @@ public final class RebuildClient implements ClientModInitializer {
     }
 
     static String editionName() {
-        return testEdition ? "26.3 Mod Client Illegal" : "26.3 Mod Client Legal";
+        return testEdition ? "Rot" : "26.3 Mod Client Legal";
     }
 }

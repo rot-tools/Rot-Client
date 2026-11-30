@@ -1,14 +1,14 @@
-<p align="center"><img src="src/main/resources/assets/rotclient/icon.png" alt="Rot Client" width="100"></p>
+<p align="center"><img src="src/main/resources/assets/rotclient/icon.png" alt="Rot" width="100"></p>
 
-# Rot Client
+# Rot
 
-Made by **Rot Tools**. The current development build is **Rot Client Illegal for Minecraft 26.3**, ported from the 26.2 rebuild with all 22 modules.
+Made by **Rot Tools**. **Rot for Minecraft 26.3** is the sole active development target. It includes all 22 modules from the 26.2 rebuild.
 
-**[Download rot.jar](https://github.com/rot-tools/Rot-Client/releases/download/playtest-26.3-rebuild-dev.3/rot.jar)** · [26.3 playtest notes](https://github.com/rot-tools/Rot-Client/releases/tag/playtest-26.3-rebuild-dev.3) · [Community Discord](https://discord.gg/XFhFukRTrZ)
+**[Download Rot.jar](https://github.com/rot-tools/Rot-Client/releases/download/rot-26.3-dev.4/Rot.jar)** · [Latest release](https://github.com/rot-tools/Rot-Client/releases/tag/rot-26.3-dev.4) · [Community Discord](https://discord.gg/XFhFukRTrZ)
 
 Use Minecraft 26.3, Java 25, Fabric Loader 0.19.5 or newer and Fabric API for 26.3. Use one Rot Client edition per Prism instance. The Discord icon beside Back in the dashboard opens Minecraft's link confirmation.
 
-The 26.3 port includes the dashboard, HUD editor, and the View Model, Render Optimizer, Animation Fix, Auto Soulcry, Boss ESP and Miniboss ESP modules added after the previous published 26.2 playtest. It adapts input, rendering, resource packs and container hooks for 26.3. All 55 tests passed on dev.2. In a separate 26.3 client, the audit opened 17 settings screens and toggled each module in a local world. [Module-by-module playtest checklist](rebuild-26.3/PORT-26.3.md)
+The 26.3 port includes the dashboard, HUD editor, and the View Model, Render Optimizer, Animation Fix, Auto Soulcry, Boss ESP and Miniboss ESP modules added after the previous published 26.2 playtest. It adapts input, rendering, resource packs and container hooks for 26.3. All 55 tests pass on dev.4. In a separate 26.3 client, the audit opened 17 settings screens and toggled each module in a local world. [Module-by-module playtest checklist](rebuild-26.3/PORT-26.3.md)
 
 ## Previous 26.2 playtest
 
@@ -85,7 +85,7 @@ The owner reported working Inventory Screen, Auto Experimentation Table, Auto Fi
 - Review each candidate feature for Legal and test it there separately before accepting it.
 - Use `development` as the integration branch and a `codex/` feature branch for individual changes. Fetch before integrating collaborator work. `main` holds tested stable releases.
 
-Open **`rebuild-26.3/` in VS Code** and run `gradlew.bat build` with Java 25. The Illegal artifact is `rebuild-26.3/build/libs/rot.jar`. The 26.2 rebuild sources remain in `rebuild-26.2/`. The root Gradle project builds the previous Plus/Lite line.
+Open **`rebuild-26.3/` in VS Code** and run `gradlew.bat build` with Java 25. The Illegal artifact is `rebuild-26.3/build/libs/Rot.jar`. The 26.2 rebuild sources remain in `rebuild-26.2/`. The root Gradle project builds the previous Plus/Lite line.
 
 [Source/build guide](rebuild-26.2/README.md) · [Team handoff](rebuild-26.2/TEAM_HANDOFF.md) · [Current project state](docs/PROJECT_STATE.md) · [Roadmap](docs/REBUILD_ROADMAP.md) · [Previous Plus/Lite documentation](docs/archive/PLUS_LITE_README.md)
 

@@ -130,7 +130,7 @@ final class AutoLoadoutScreen extends Screen {
         boolean command = AutoCommandsClient.keyIsAssigned(keyName);
         if ((existing >= 0 && existing != capturing) || command || IllegalEdition.autoClickerKeyAssigned(key)
                 || key == config.clickGuiKey || key == config.autoSprintKey) {
-            status = "That key is already assigned in Rot Client.";
+            status = "That key is already assigned in Rot.";
             return true;
         }
         settings.keys[capturing] = key;

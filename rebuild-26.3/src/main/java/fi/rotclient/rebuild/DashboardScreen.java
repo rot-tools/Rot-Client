@@ -121,8 +121,7 @@ public final class DashboardScreen extends Screen {
         RotClientUiDraw.drawShadowedPanel(g, x, y, w, h);
         var layout = RotClientTabStrip.compute(x, y, w, tabs.size());
         RotClientUiDraw.noteHoverTip(RotClientTabStrip.draw(g, font, layout, tabs, tab.id, tabScroll, mx, my, null, maximized));
-        RotClientUiDraw.text(g, font, "ROT", x + 12, y + 35, RotClientTheme.HUD_ACCENT, false);
-        RotClientUiDraw.text(g, font, " CLIENT", x + 12 + RotClientUiDraw.textWidth(font, "ROT"), y + 35, RotClientTheme.TEXT, false);
+        RotClientUiDraw.text(g, font, RebuildClient.editionName(), x + 12, y + 35, RotClientTheme.HUD_ACCENT, false);
         RotClientUiDraw.text(g, font, "made by Rot Tools", x + 12, y + 46, RotClientTheme.TEXT_MUTED, false);
         int linkSize = RotClientHeaderLinksPolicy.HIT;
         int linkX = left() - 27 - RotClientHeaderLinksPolicy.GAP - linkSize;
